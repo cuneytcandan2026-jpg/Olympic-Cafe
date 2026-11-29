@@ -382,6 +382,16 @@ for (const width of [320, 375, 390, 430, 768, 820, 1024, 1099, 1100, 1180, 1280,
   await page.close();
 }
 
+// Short screens drop the sticky header, but the menu still has to open right under it, in view.
+for (const [width, height] of [[844, 390], [667, 375]]) {
+  const page = await open(`${SITE}/`, { width, height, mobile: true, reduced: true });
+  await page.click('#menu-toggle');
+  await wait(100);
+  const nav = await page.evaluate(() => ({ top: Math.round(document.getElementById('mobile-nav').getBoundingClientRect().top), header: Math.round(document.querySelector('.site-header').getBoundingClientRect().bottom) }));
+  check('Header', `${width}x${height}: the menu opens right under the header`, Math.abs(nav.top - nav.header) <= 1, JSON.stringify(nav));
+  await page.close();
+}
+
 // ---------- Layout at every requested size, on every page ----------
 const SIZES = [[320, 640], [375, 667], [390, 844], [430, 932], [768, 1024], [1440, 900], [844, 390], [667, 375], [720, 450]];
 for (const [width, height] of SIZES) {

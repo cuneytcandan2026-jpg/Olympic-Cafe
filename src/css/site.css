@@ -491,9 +491,12 @@
   .reveal-in { transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 }
 
-/* Short screens: landscape phones and 200% zoom. Sticky bars would take most of the view, so they scroll away. */
+/* Short screens: landscape phones and 200% zoom. Sticky bars would take most of the view, so they scroll away.
+   The header stays positioned so the mobile menu (and the seasonal lights) still hang from it, not from the
+   bottom of the screen. */
 @media (max-height: 560px) {
-  .site-header, .js .menu-controls { position: static; }
+  .site-header { position: relative; }
+  .js .menu-controls { position: static; }
   :root { --header-h: 64px; }
   html { scroll-padding-top: 16px; }
 }
