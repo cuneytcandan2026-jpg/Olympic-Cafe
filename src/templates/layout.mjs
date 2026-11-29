@@ -243,6 +243,7 @@ ${SEASON_ON ? seasonHead() : ''}
 ${noindex ? '' : `<script type="application/ld+json">${JSON.stringify(schema())}</script>`}
 <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
 ${preloads}
 <link rel="stylesheet" href="/assets/css/${assets.css}" />
 ${extraHead}

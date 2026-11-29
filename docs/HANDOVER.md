@@ -194,7 +194,7 @@ Limitations:
 
 ## 3. Test results
 
-`npm test` passes **524 of 524** checks in real Chrome (`docs/test-results.json`).
+`npm test` passes **679 of 679** checks in real Chrome (`docs/test-results.json`), including 35 for the Christmas and New Year layer.
 
 | Area | Covered |
 | --- | --- |

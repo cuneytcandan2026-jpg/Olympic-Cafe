@@ -1,7 +1,7 @@
 {
- "date": "2026-11-29T12:35:31.234Z",
+ "date": "2026-11-29T12:46:14.848Z",
  "total": 679,
- "failed": 1,
+ "failed": 0,
  "results": [
   {
    "group": "SEO home",
@@ -815,7 +815,7 @@
   },
   {
    "group": "Links",
-   "name": "all 153 internal URLs return 200",
+   "name": "all 154 internal URLs return 200",
    "pass": true,
    "detail": ""
   },
@@ -2809,13 +2809,13 @@
    "group": "Images",
    "name": "menu: all have dimensions and alt text",
    "pass": true,
-   "detail": "{\"total\":6,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0.1903831815188122}"
+   "detail": "{\"total\":6,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0.030641719637923674}"
   },
   {
    "group": "Images",
    "name": "menu: layout shift under 0.1",
-   "pass": false,
-   "detail": "0.1904"
+   "pass": true,
+   "detail": "0.0306"
   },
   {
    "group": "Images",
@@ -3973,13 +3973,13 @@
    "group": "Festive",
    "name": "pulling the cracker shows a joke and announces it",
    "pass": true,
-   "detail": "{\"open\":true,\"expanded\":\"true\",\"q\":\"Why did the turkey join the band?\",\"a\":\"It already had the drumsticks.\",\"live\":\"Why did the turkey join the band? It already had the drumsticks.\"}"
+   "detail": "{\"open\":true,\"expanded\":\"true\",\"q\":\"Why was the Christmas tree bad at knitting?\",\"a\":\"It kept dropping its needles.\",\"live\":\"Why was the Christmas tree bad at knitting? It kept dropping its needles.\"}"
   },
   {
    "group": "Festive",
    "name": "Pull another gives a different joke and keeps focus in the slip",
    "pass": true,
-   "detail": "{\"q\":\"What's the best thing to put in a mince pie?\",\"focus\":true}"
+   "detail": "{\"q\":\"Which side of a turkey has the most feathers?\",\"focus\":true}"
   },
   {
    "group": "Festive",
