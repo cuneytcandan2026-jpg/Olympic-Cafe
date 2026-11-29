@@ -420,11 +420,12 @@ for (const [width, height] of SIZES) {
   // Short screens must not lose most of the view to sticky bars.
   const page = await open(`${SITE}/menu.html`, { width: 844, height: 390 });
   const positions = await page.evaluate(() => [getComputedStyle(document.querySelector('.site-header')).position, getComputedStyle(document.getElementById('menu-controls')).position]);
-  check('Layout', 'landscape: header and menu bar scroll away', positions.join() === 'static,static', positions.join());
+  // The header is relative rather than static so its menu still hangs from it. Either way it scrolls with the page.
+  check('Layout', 'landscape: header and menu bar scroll away', positions.join() === 'relative,static', positions.join());
   await page.close();
   const zoom = await open(`${SITE}/menu.html`, { width: 720, height: 450 });
   const zoomPositions = await zoom.evaluate(() => getComputedStyle(document.querySelector('.site-header')).position);
-  check('Layout', '200% zoom (1440x900): header scrolls away', zoomPositions === 'static', zoomPositions);
+  check('Layout', '200% zoom (1440x900): header scrolls away', zoomPositions === 'relative', zoomPositions);
   await zoom.close();
   const gallery = await open(`${SITE}/gallery.html`, { width: 390, height: 844 });
   const galleryData = await gallery.evaluate(() => ({
