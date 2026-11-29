@@ -31,13 +31,15 @@ try{var c=JSON.parse(localStorage.getItem('oc-consent'));if(c&&Date.now()-c.at<3
 <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
 <script>document.documentElement.classList.add('js');if(location.pathname==='/index.html')location.replace('/'+location.search+location.hash);</script>
+<script>(function(d){var c=window.ocSeason={ny:1798329600000,mid:1798761600000,end:1798812000000,year:2027,preview:''};try{var q=new URLSearchParams(location.search).get('festive');if(q)sessionStorage.setItem('oc-festive',q);else q=sessionStorage.getItem('oc-festive');if(q==='christmas'||q==='newyear'||q==='off')c.preview=q;}catch(e){}var n=Date.now(),s=c.preview?(c.preview==='off'?'':c.preview):n<c.ny?'christmas':n<c.end?'newyear':'';if(s)d.setAttribute('data-season',s);})(document.documentElement);</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","@id":"https://olympiccafe.co.uk/#cafe","name":"Olympic Cafe","description":"Olympic Cafe is a neighbourhood cafe on Waltham Cross High Street, serving full English breakfasts, brunch, homemade lunches and Mediterranean-inspired dishes. Eat in or take away, seven days a week from 5:30am (6am on Sundays).","url":"https://olympiccafe.co.uk/","hasMenu":"https://olympiccafe.co.uk/menu.html","menu":"https://olympiccafe.co.uk/menu.html","hasMap":"https://maps.google.com/?cid=8714870921426489416","image":"https://olympiccafe.co.uk/assets/img/og/home.jpg","telephone":"+441992631555","servesCuisine":["British","Mediterranean"],"priceRange":"£1.40-£13.50","address":{"@type":"PostalAddress","streetAddress":"257 High Street","addressLocality":"Waltham Cross","addressRegion":"Hertfordshire","postalCode":"EN8 7BE","addressCountry":"GB"},"geo":{"@type":"GeoCoordinates","latitude":51.6913972,"longitude":-0.0343561},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"05:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"06:00","closes":"16:00"}]}</script>
 <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/r/table-spread-overhead-1-480.webp 480w, /assets/img/r/table-spread-overhead-1-800.webp 800w, /assets/img/r/table-spread-overhead-1-1200.webp 1200w" imagesizes="(min-width: 1024px) 58vw, 100vw" fetchpriority="high" />
-<link rel="stylesheet" href="/assets/css/site.a7c365003f.css" />
+<link rel="stylesheet" href="/assets/css/site.578b8d31f1.css" />
 
 <script src="/assets/js/site.b88b8f7fbe.js" defer></script>
+<script src="/assets/js/festive.cbabfd2d4b.js" defer></script>
 <script src="/assets/js/home.227e514f86.js" defer></script>
 </head>
 <body>
@@ -56,7 +58,7 @@ try{var c=JSON.parse(localStorage.getItem('oc-consent'));if(c&&Date.now()-c.at<3
 <header class="site-header on-dark">
   <div class="site-header-bar">
     <div class="site-header-inner container-page flex items-center justify-between gap-4">
-      <a href="/" class="logo-link shrink-0" aria-label="Olympic Cafe home"><svg class="logo site-logo" aria-hidden="true" focusable="false" viewBox="0 0 4312 1000" width="215" height="50"><use href="/assets/img/logo.svg#letters" class="logo-letters" /><use href="/assets/img/logo.svg#handle" class="logo-handle" /><use href="/assets/img/logo.svg#shade" class="logo-shade" /><g class="logo-fire"><use href="/assets/img/logo.svg#flame" class="logo-flame" /><use href="/assets/img/logo.svg#line" class="logo-line" /></g></svg></a>
+      <a href="/" class="logo-link shrink-0" aria-label="Olympic Cafe home"><svg class="logo site-logo" aria-hidden="true" focusable="false" viewBox="0 0 4312 1000" width="215" height="50"><use href="/assets/img/logo.svg#letters" class="logo-letters" /><use href="/assets/img/logo.svg#handle" class="logo-handle" /><use href="/assets/img/logo.svg#shade" class="logo-shade" /><g class="logo-fire"><use href="/assets/img/logo.svg#flame" class="logo-flame" /><use href="/assets/img/logo.svg#line" class="logo-line" /></g><g class="festive-hat" transform="translate(342 112) rotate(-5) scale(1.15)"><g class="festive-hat-body"><path d="M-205 8C-190-120-120-250 10-300C110-338 215-320 300-250C330-224 352-190 360-150C330-170 290-190 250-190C200-186 170-150 170-100C172-60 185-20 205 8Z" fill="#C8312C"/><path d="M-205 8C-190-120-120-250 10-300C-60-230-110-120-120 8Z" fill="#A82523"/><path d="M60-296C150-318 240-292 300-250C250-262 190-268 130-250Z" fill="#E0503F"/><circle class="festive-hat-bobble" cx="360" cy="-142" r="70" fill="#FBF4E7"/></g><rect x="-240" y="-40" width="480" height="110" rx="55" fill="#FBF4E7"/><path d="M-200 50C-80 74 80 72 205 46C190 66 160 70 120 70L-185 70C-200 66-206 60-200 50Z" fill="#E6D2B3"/></g><g class="festive-sparks"><circle class="festive-spark" cx="2040" cy="190" r="54" style="--sx:-210px;--sy:-230px;--sd:0.00s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:-80px;--sy:-330px;--sd:0.09s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:60px;--sy:-360px;--sd:0.18s" /><circle class="festive-spark" cx="2040" cy="190" r="54" style="--sx:200px;--sy:-280px;--sd:0.27s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:270px;--sy:-120px;--sd:0.36s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:-280px;--sy:-80px;--sd:0.45s" /><circle class="festive-spark" cx="2040" cy="190" r="54" style="--sx:140px;--sy:-400px;--sd:0.54s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:-160px;--sy:-390px;--sd:0.63s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:320px;--sy:-260px;--sd:0.72s" /><circle class="festive-spark" cx="2040" cy="190" r="54" style="--sx:-330px;--sy:-220px;--sd:0.81s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:10px;--sy:-420px;--sd:0.90s" /><circle class="festive-spark" cx="2040" cy="190" r="40" style="--sx:240px;--sy:20px;--sd:0.99s" /></g></svg></a>
       <nav class="hidden items-stretch gap-2.5 self-stretch nav:flex" aria-label="Primary">
         <a href="/" class="nav-link" aria-current="page">Home</a>
         <a href="/about.html" class="nav-link">About</a>
@@ -66,7 +68,7 @@ try{var c=JSON.parse(localStorage.getItem('oc-consent'));if(c&&Date.now()-c.at<3
       </nav>
       <div class="flex items-center gap-5">
         <a href="tel:+441992631555" class="header-phone hidden min-h-11 items-center gap-2 whitespace-nowrap font-semibold md:inline-flex"><svg aria-hidden="true" focusable="false" class="" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>01992 631 555</a>
-        <a href="/menu.html" class="btn btn-on-dark hidden whitespace-nowrap nav:inline-flex">View Menu</a>
+        <a href="/menu.html" class="btn btn-on-dark hidden whitespace-nowrap nav:inline-flex"><span class="festive-pin" aria-hidden="true"></span>View Menu</a>
         <button id="menu-toggle" type="button" class="menu-toggle js-only -mr-2 inline-flex h-12 w-12 items-center justify-center rounded-xl nav:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path data-icon-open d="M3 8h18M3 16h12"/><path data-icon-close d="M6 6l12 12M18 6L6 18" hidden/></svg>
         </button>
@@ -80,10 +82,11 @@ try{var c=JSON.parse(localStorage.getItem('oc-consent'));if(c&&Date.now()-c.at<3
       <a href="/gallery.html" class="sheet-link" data-note="See the food">Gallery<span class="leader leader-on-dark" aria-hidden="true"></span></a>
       <a href="/contact.html" class="sheet-link" data-note="Find us">Contact<span class="leader leader-on-dark" aria-hidden="true"></span></a>
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
-        <a href="/menu.html" class="btn btn-on-dark w-full">View Menu</a>
+        <a href="/menu.html" class="btn btn-on-dark w-full"><span class="festive-pin" aria-hidden="true"></span>View Menu</a>
         <a href="tel:+441992631555" class="btn btn-outline-on-dark w-full">Call 01992 631 555</a>
       </div>
   </nav>
+  <div class="festive-lights" aria-hidden="true"></div>
 </header>
 <main id="main-content" tabindex="-1">
 
@@ -94,13 +97,47 @@ try{var c=JSON.parse(localStorage.getItem('oc-consent'));if(c&&Date.now()-c.at<3
         <p class="kicker mb-2">Open seven days a week</p>
         <ul class="text-sm"><li class="hours-row " data-days="Monday,Tuesday,Wednesday,Thursday,Friday,Saturday"><span class="font-semibold">Mon–Sat</span><span class="today-tag" hidden>Today</span><span class="whitespace-nowrap">5:30am–5pm</span></li><li class="hours-row " data-days="Sunday"><span class="font-semibold">Sunday</span><span class="today-tag" hidden>Today</span><span class="whitespace-nowrap">6am–4pm</span></li></ul>
       </div>
+      <canvas class="festive-sky" aria-hidden="true"></canvas>
+      <div class="festive-cracker" data-festive-only="christmas">
+        <button type="button" id="cracker" class="cracker-btn" aria-expanded="false" aria-controls="cracker-slip">
+          <svg class="cracker-art" viewBox="0 0 240 84" width="240" height="84" aria-hidden="true" focusable="false">
+            <g class="cracker-right"><g transform="matrix(-1 0 0 1 240 0)"><path d="M54 33 14 13 8 19 14 25 8 31 14 37 8 43 14 49 8 55 14 61 8 67 14 71 54 51Z" fill="#8A181A"/><path d="M24 18 31 21.5V62.5L24 66Z" fill="#F2A81D"/><path d="M66 22H122L118 28 123 34 118 40 123 46 118 52 123 58 120 62H66Q58 62 58 54V30Q58 22 66 22Z" fill="#C8312C"/><path d="M58 50H121L120 62H66Q58 62 58 54Z" fill="#000" opacity=".16"/><rect x="63" y="25.5" width="52" height="4" rx="2" fill="#fff" opacity=".28"/><rect x="72" y="22" width="6" height="40" fill="#F2A81D"/><circle cx="92" cy="33" r="3" fill="#FBF4E7"/><circle cx="106" cy="42" r="3" fill="#FBF4E7"/><circle cx="92" cy="51" r="3" fill="#FBF4E7"/><rect x="49" y="29" width="11" height="26" rx="3.5" fill="#F2A81D"/><rect x="49" y="29" width="11" height="5" rx="2.5" fill="#fff" opacity=".35"/></g></g>
+            <g class="cracker-left"><path d="M54 33 14 13 8 19 14 25 8 31 14 37 8 43 14 49 8 55 14 61 8 67 14 71 54 51Z" fill="#8A181A"/><path d="M24 18 31 21.5V62.5L24 66Z" fill="#F2A81D"/><path d="M66 22H122L118 28 123 34 118 40 123 46 118 52 123 58 120 62H66Q58 62 58 54V30Q58 22 66 22Z" fill="#C8312C"/><path d="M58 50H121L120 62H66Q58 62 58 54Z" fill="#000" opacity=".16"/><rect x="63" y="25.5" width="52" height="4" rx="2" fill="#fff" opacity=".28"/><rect x="72" y="22" width="6" height="40" fill="#F2A81D"/><circle cx="92" cy="33" r="3" fill="#FBF4E7"/><circle cx="106" cy="42" r="3" fill="#FBF4E7"/><circle cx="92" cy="51" r="3" fill="#FBF4E7"/><rect x="49" y="29" width="11" height="26" rx="3.5" fill="#F2A81D"/><rect x="49" y="29" width="11" height="5" rx="2.5" fill="#fff" opacity=".35"/><rect x="113" y="22" width="14" height="40" fill="#FBF4E7"/><path d="M120 34.5 122 39.5 127 40 123 43.5 124.5 48.5 120 45.8 115.5 48.5 117 43.5 113 40 118 39.5Z" fill="#F2A81D"/></g>
+            <path class="cracker-bang" d="M120 8 126 30 146 20 134 38 154 46 132 48 140 70 122 54 108 74 112 52 88 54 106 42 90 24 112 32Z" fill="#FFD66B" stroke="#FBF4E7" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="cracker-tag">Pull a cracker</span>
+        </button>
+        <div id="cracker-slip" class="cracker-slip ticket" hidden>
+          <div class="flex items-start justify-between gap-2">
+            <p class="kicker pt-2">/ CRACKER JOKE</p>
+            <button type="button" class="slip-close" data-slip-close aria-label="Close the cracker joke"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <p class="slip-q" data-slip-q></p>
+          <p class="slip-a" data-slip-a></p>
+          <button type="button" class="btn btn-primary mt-4" data-slip-again>Pull another</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-cracker-live></p>
+      </div>
+      <div class="festive-countdown ticket" data-festive-only="newyear">
+        <div data-cd-before>
+          <p class="kicker">/ COUNTDOWN TO 2027</p>
+          <p class="cd" role="timer" aria-atomic="true"><span class="cd-cell"><b data-cd="d">0</b> <small>days</small></span><span class="cd-cell"><b data-cd="h">00</b> <small>hrs</small></span><span class="cd-cell"><b data-cd="m">00</b> <small>mins</small></span><span class="cd-cell"><b data-cd="s">00</b> <small>secs</small></span></p>
+        </div>
+        <div data-cd-after hidden>
+          <p class="kicker">/ HELLO 2027</p>
+          <p class="cd-done">Happy New Year!</p>
+        </div>
+        <button type="button" class="btn btn-primary festive-launch" data-launch><span class="launch-icon" aria-hidden="true"></span><span class="launch-text" data-launch-text>Launch fireworks</span></button>
+        <p class="cd-hint">Or tap the photo to launch your own.</p>
+      </div>
+      <script type="application/json" id="cracker-data">[{"q":"What's Santa's favourite breakfast?","a":"Ho-ho-hash browns."},{"q":"What's the cheesiest Christmas carol?","a":"Deck the Halloumi."},{"q":"What's a coffee's favourite Christmas song?","a":"All I want for Christmas is brew."},{"q":"What do snowmen eat for breakfast?","a":"Snowflakes."},{"q":"Why did the turkey join the band?","a":"It already had the drumsticks."},{"q":"What do eggs say when the Christmas party starts?","a":"Let's get cracking!"},{"q":"Why was the Christmas tree bad at knitting?","a":"It kept dropping its needles."},{"q":"How does a snowman get around?","a":"By icicle."},{"q":"What do elves learn at school?","a":"The elf-abet."},{"q":"What's the best thing to put in a mince pie?","a":"Your teeth."},{"q":"Why did Rudolph get a bad school report?","a":"He went down in history."},{"q":"What do you get if you cross a bell with a skunk?","a":"Jingle smells."},{"q":"What did the gingerbread man put on his bed?","a":"A cookie sheet."},{"q":"Why does Santa have three gardens?","a":"So he can hoe, hoe, hoe."},{"q":"Which side of a turkey has the most feathers?","a":"The outside."},{"q":"What's the most popular wine at Christmas?","a":"\"I don't like sprouts!\""},{"q":"What do you call a cat on the beach at Christmas?","a":"Sandy Claws."},{"q":"What do you call Santa's little helpers?","a":"Subordinate clauses."}]</script>
     </div>
     <div class="hero-copy">
-      <p class="kicker mb-2">/ BREAKFAST &middot; BRUNCH &middot; LUNCH</p>
+      <p class="kicker mb-2"><span class="festive-off">/ BREAKFAST &middot; BRUNCH &middot; LUNCH</span><span data-festive-only="christmas">/ MERRY CHRISTMAS FROM ALL OF US</span><span data-festive-only="newyear">/ HAPPY NEW YEAR FROM ALL OF US</span></p>
       <h1 class="mb-4 text-4xl leading-[1.05] text-brand-burgundy sm:text-5xl xl:text-6xl"><span class="block">Proper food.</span> <span class="block">A warm welcome.</span> <span class="block">All day.</span></h1>
       <p id="now-status" class="now-status js-only mb-4"></p>
       <div class="mb-4 flex flex-wrap gap-3 lg:order-1 lg:mb-0">
-        <a href="/menu.html" class="btn btn-primary flex-1 whitespace-nowrap sm:flex-none">View Menu</a>
+        <a href="/menu.html" class="btn btn-primary flex-1 whitespace-nowrap sm:flex-none"><span class="festive-pin" aria-hidden="true"></span>View Menu</a>
         <a href="https://www.google.com/maps/dir/?api=1&destination=Olympic%20Cafe%2C%20257%20High%20Street%2C%20Waltham%20Cross%2C%20EN8%207BE" rel="noopener" class="btn btn-secondary flex-1 whitespace-nowrap sm:flex-none">Get Directions</a>
       </div>
       <p class="max-w-xl text-base md:text-lg lg:mb-6">Olympic Cafe is a neighbourhood cafe on Waltham Cross High Street, serving full English breakfasts, brunch, homemade lunches and Mediterranean-inspired dishes. Eat in or take away, seven days a week from 5:30am (6am on Sundays).</p>

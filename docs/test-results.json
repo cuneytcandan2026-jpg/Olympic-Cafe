@@ -1,7 +1,7 @@
 {
- "date": "2026-11-10T02:20:24.798Z",
- "total": 644,
- "failed": 0,
+ "date": "2026-11-29T12:35:31.234Z",
+ "total": 679,
+ "failed": 1,
  "results": [
   {
    "group": "SEO home",
@@ -815,7 +815,7 @@
   },
   {
    "group": "Links",
-   "name": "all 152 internal URLs return 200",
+   "name": "all 153 internal URLs return 200",
    "pass": true,
    "detail": ""
   },
@@ -913,7 +913,7 @@
    "group": "Creative",
    "name": "today's opening hours are marked in UK time",
    "pass": true,
-   "detail": "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday"
+   "detail": "Sunday"
   },
   {
    "group": "Creative",
@@ -2329,7 +2329,7 @@
    "group": "Layout",
    "name": "home mobile: headline and buttons are above the fold",
    "pass": true,
-   "detail": "{\"stickySections\":0,\"ctaBottom\":556.765625,\"h1Top\":335.375,\"fold\":784}"
+   "detail": "{\"stickySections\":0,\"ctaBottom\":0,\"h1Top\":335.375,\"fold\":784}"
   },
   {
    "group": "Touch",
@@ -2765,7 +2765,7 @@
   },
   {
    "group": "Images",
-   "name": "home: no missing images (25)",
+   "name": "home: no missing images (22)",
    "pass": true,
    "detail": ""
   },
@@ -2773,7 +2773,7 @@
    "group": "Images",
    "name": "home: all have dimensions and alt text",
    "pass": true,
-   "detail": "{\"total\":25,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0}"
+   "detail": "{\"total\":22,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0}"
   },
   {
    "group": "Images",
@@ -2809,13 +2809,13 @@
    "group": "Images",
    "name": "menu: all have dimensions and alt text",
    "pass": true,
-   "detail": "{\"total\":6,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0.0010496343125888734}"
+   "detail": "{\"total\":6,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0.1903831815188122}"
   },
   {
    "group": "Images",
    "name": "menu: layout shift under 0.1",
-   "pass": true,
-   "detail": "0.0010"
+   "pass": false,
+   "detail": "0.1904"
   },
   {
    "group": "Images",
@@ -2827,13 +2827,13 @@
    "group": "Images",
    "name": "gallery: all have dimensions and alt text",
    "pass": true,
-   "detail": "{\"total\":25,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0.00030810060680093926}"
+   "detail": "{\"total\":25,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0}"
   },
   {
    "group": "Images",
    "name": "gallery: layout shift under 0.1",
    "pass": true,
-   "detail": "0.0003"
+   "detail": "0.0000"
   },
   {
    "group": "Images",
@@ -2845,7 +2845,7 @@
    "group": "Images",
    "name": "contact: all have dimensions and alt text",
    "pass": true,
-   "detail": "{\"total\":0,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0.000007958422026712834}"
+   "detail": "{\"total\":0,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0}"
   },
   {
    "group": "Images",
@@ -2863,13 +2863,13 @@
    "group": "Images",
    "name": "privacy: all have dimensions and alt text",
    "pass": true,
-   "detail": "{\"total\":0,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0.003330709236303208}"
+   "detail": "{\"total\":0,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0}"
   },
   {
    "group": "Images",
    "name": "privacy: layout shift under 0.1",
    "pass": true,
-   "detail": "0.0033"
+   "detail": "0.0000"
   },
   {
    "group": "Images",
@@ -3864,6 +3864,216 @@
   {
    "group": "Cookies",
    "name": "without JavaScript there is no banner or settings button",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "a build with FESTIVE=off has no festive markup or script",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "home: Christmas lights, hat and holly show in December",
+   "pass": true,
+   "detail": "{\"season\":\"christmas\",\"lights\":true,\"bulbs\":39,\"hat\":true,\"sparks\":false,\"pin\":true,\"cracker\":true,\"countdown\":false,\"kicker\":\"/ MERRY CHRISTMAS FROM ALL OF US\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "home: no script errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "about: Christmas lights, hat and holly show in December",
+   "pass": true,
+   "detail": "{\"season\":\"christmas\",\"lights\":true,\"bulbs\":39,\"hat\":true,\"sparks\":false,\"pin\":true,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "about: no script errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "menu: Christmas lights, hat and holly show in December",
+   "pass": true,
+   "detail": "{\"season\":\"christmas\",\"lights\":true,\"bulbs\":39,\"hat\":true,\"sparks\":false,\"pin\":true,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "menu: no script errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "gallery: Christmas lights, hat and holly show in December",
+   "pass": true,
+   "detail": "{\"season\":\"christmas\",\"lights\":true,\"bulbs\":39,\"hat\":true,\"sparks\":false,\"pin\":true,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "gallery: no script errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "contact: Christmas lights, hat and holly show in December",
+   "pass": true,
+   "detail": "{\"season\":\"christmas\",\"lights\":true,\"bulbs\":39,\"hat\":true,\"sparks\":false,\"pin\":true,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "contact: no script errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "privacy: Christmas lights, hat and holly show in December",
+   "pass": true,
+   "detail": "{\"season\":\"christmas\",\"lights\":true,\"bulbs\":39,\"hat\":true,\"sparks\":false,\"pin\":true,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "privacy: no script errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "320px: lights and cracker fit without sideways scrolling",
+   "pass": true,
+   "detail": "{\"overflow\":false,\"bulbsInside\":true,\"cracker\":{\"x\":139.55825805664062,\"y\":153.09909057617188,\"width\":176.88348388671875,\"height\":98.22369384765625,\"top\":153.09909057617188,\"right\":316.4417419433594,\"bottom\":251.32278442382812,\"left\":139.55825805664062}}"
+  },
+  {
+   "group": "Festive",
+   "name": "390px: lights and cracker fit without sideways scrolling",
+   "pass": true,
+   "detail": "{\"overflow\":false,\"bulbsInside\":true,\"cracker\":{\"x\":209.55825805664062,\"y\":192.47409057617188,\"width\":176.88348388671875,\"height\":98.22369384765625,\"top\":192.47409057617188,\"right\":386.4417419433594,\"bottom\":290.6977844238281,\"left\":209.55825805664062}}"
+  },
+  {
+   "group": "Festive",
+   "name": "1440px: lights and cracker fit without sideways scrolling",
+   "pass": true,
+   "detail": "{\"overflow\":false,\"bulbsInside\":true,\"cracker\":{\"x\":1170.4661865234375,\"y\":661.6882934570312,\"width\":235.067626953125,\"height\":125.4359130859375,\"top\":661.6882934570312,\"right\":1405.5338134765625,\"bottom\":787.1242065429688,\"left\":1170.4661865234375}}"
+  },
+  {
+   "group": "Festive",
+   "name": "Christmas: hero has the cracker and a Christmas kicker",
+   "pass": true,
+   "detail": "{\"season\":\"christmas\",\"lights\":true,\"bulbs\":15,\"hat\":true,\"sparks\":false,\"pin\":true,\"cracker\":true,\"countdown\":false,\"kicker\":\"/ MERRY CHRISTMAS FROM ALL OF US\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "pulling the cracker shows a joke and announces it",
+   "pass": true,
+   "detail": "{\"open\":true,\"expanded\":\"true\",\"q\":\"Why did the turkey join the band?\",\"a\":\"It already had the drumsticks.\",\"live\":\"Why did the turkey join the band? It already had the drumsticks.\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "Pull another gives a different joke and keeps focus in the slip",
+   "pass": true,
+   "detail": "{\"q\":\"What's the best thing to put in a mince pie?\",\"focus\":true}"
+  },
+  {
+   "group": "Festive",
+   "name": "Escape closes the joke and returns focus to the cracker",
+   "pass": true,
+   "detail": "{\"hidden\":true,\"focus\":\"cracker\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "New Year: countdown, sparkler and kicker replace the Christmas pieces",
+   "pass": true,
+   "detail": "{\"season\":\"newyear\",\"lights\":true,\"bulbs\":39,\"hat\":false,\"sparks\":true,\"pin\":true,\"cracker\":false,\"countdown\":true,\"kicker\":\"/ HAPPY NEW YEAR FROM ALL OF US\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "countdown shows the time left to midnight",
+   "pass": true,
+   "detail": "1 day 13 hrs 59 mins 59 secs"
+  },
+  {
+   "group": "Festive",
+   "name": "after midnight the hero says Happy New Year",
+   "pass": true,
+   "detail": "{\"done\":true,\"text\":\"Happy New Year!\",\"button\":\"Celebrate\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "an open page moves to the New Year look at the end of Boxing Day",
+   "pass": true,
+   "detail": "{\"season\":\"newyear\",\"lights\":true,\"bulbs\":39,\"hat\":false,\"sparks\":true,\"pin\":true,\"cracker\":false,\"countdown\":true,\"kicker\":\"/ HAPPY NEW YEAR FROM ALL OF US\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "an open page drops everything festive at 2pm on New Year's Day",
+   "pass": true,
+   "detail": "{\"season\":\"\",\"lights\":false,\"bulbs\":39,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"/ BREAKFAST · BRUNCH · LUNCH\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "home: nothing festive shows after the season ends",
+   "pass": true,
+   "detail": "{\"season\":\"\",\"lights\":false,\"bulbs\":0,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"/ BREAKFAST · BRUNCH · LUNCH\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "about: nothing festive shows after the season ends",
+   "pass": true,
+   "detail": "{\"season\":\"\",\"lights\":false,\"bulbs\":0,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "menu: nothing festive shows after the season ends",
+   "pass": true,
+   "detail": "{\"season\":\"\",\"lights\":false,\"bulbs\":0,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "gallery: nothing festive shows after the season ends",
+   "pass": true,
+   "detail": "{\"season\":\"\",\"lights\":false,\"bulbs\":0,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "contact: nothing festive shows after the season ends",
+   "pass": true,
+   "detail": "{\"season\":\"\",\"lights\":false,\"bulbs\":0,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "privacy: nothing festive shows after the season ends",
+   "pass": true,
+   "detail": "{\"season\":\"\",\"lights\":false,\"bulbs\":0,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "reduced motion: no snow and no looping animation",
+   "pass": true,
+   "detail": "{\"sky\":\"none\",\"bulb\":\"none\",\"hat\":\"none\",\"flame\":\"none\",\"cracker\":\"none\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "?festive= previews a look for the rest of the visit, and off turns it off",
+   "pass": true,
+   "detail": "newyear newyear {\"season\":\"\",\"lights\":false,\"bulbs\":0,\"hat\":false,\"sparks\":false,\"pin\":false,\"cracker\":false,\"countdown\":false,\"kicker\":\"/ BREAKFAST · BRUNCH · LUNCH\"}"
+  },
+  {
+   "group": "Festive",
+   "name": "axe: no WCAG violations in the hero with the joke open",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "Festive",
+   "name": "axe: no WCAG violations in the New Year hero",
    "pass": true,
    "detail": ""
   }

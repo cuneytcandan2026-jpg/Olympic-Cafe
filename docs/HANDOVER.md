@@ -4,6 +4,48 @@ Status: the audit work and the creative refresh below are live on `master`. Prod
 
 To review: run `npm install`, then `npm run preview`, then open http://localhost:3000. Screenshots are in `docs/preview/`.
 
+## Christmas and New Year (until 1 January 2027, 2pm UK time)
+
+A seasonal layer over the header, logo and homepage hero. It switches itself on, changes over and switches itself off by the visitor's clock, so nobody needs to deploy anything during the holidays.
+
+| When (UK time) | What visitors see |
+| --- | --- |
+| Now until the end of 26 December | **Christmas:** warm fairy lights under the header, a Santa hat on the torch, holly on the View Menu buttons, falling snow in the hero, and a cracker to pull for a joke |
+| 27 December to 31 December | **New Year:** champagne lights, a sparkler on the torch, stars on the buttons, a countdown to midnight, and a button that launches fireworks |
+| From midnight on 1 January | "Happy New Year!" with a fireworks finale if the page is open at midnight |
+| 1 January, 2pm | Everything festive disappears, even on a page left open |
+
+**How it behaves**
+- **On every page:** the lights, the hat or sparkler on the logo, and the pins on the View Menu buttons. The snow, cracker, countdown and fireworks are on the homepage hero only.
+- **Cracker:** tapping it pulls it apart with a bang and confetti, then shows one of 18 cafe-themed jokes. "Pull another" gives a different joke. Screen readers hear the joke, and Escape closes it.
+- **Lights:** these hide once the visitor scrolls and while the mobile menu is open, so they never cover content.
+- **Reduced motion:** visitors who ask their device for reduced motion get the same look with no snow, fireworks or swinging. The cracker still works.
+- **Speed:** the effects script (`assets/js/festive.*.js`) loads after the page and pauses when the hero is off screen or the tab is hidden. Nothing loads after the season ends.
+
+**Preview any stage now**
+- Christmas: `/?festive=christmas`
+- New Year: `/?festive=newyear`
+- Normal site: `/?festive=off`
+
+The choice lasts until the tab is closed. Add these to the local address (http://localhost:3000) or, once live, to https://olympiccafe.co.uk/.
+
+**Changing the dates or switching it off early**
+- The dates live in `src/data/season.mjs`. Change `until` to end it sooner, or `newYearFrom` to move the changeover, then rebuild.
+- To ship a build with no festive content at all, run the build with `FESTIVE=off`.
+- Jokes are in `CRACKER_JOKES` in the same file.
+
+**After the season.** Any build made after 2pm on 1 January leaves out the festive markup and script by itself. To remove the code completely, delete:
+- `src/data/season.mjs` and `src/js/festive.js`
+- the "Christmas and New Year" block in `src/css/site.css`
+- the festive pieces in `src/templates/layout.mjs` and `src/pages/home.mjs`
+- the festive step in `scripts/build.mjs`
+- the "Christmas and New Year" group in `tests/run.mjs`
+
+**Owner to confirm for the festive update**
+- [ ] **Christmas and New Year opening hours.** `HOURS_EXCEPTIONS` is empty, so on 25, 26 and 28 December and 1 January the hero says hours may differ and shows the phone number. Send the real hours, including any early closing on Christmas Eve or New Year's Eve, and they go into `src/data/business.mjs`.
+- [ ] Are the cracker jokes fine to publish? They are my own, in `CRACKER_JOKES`.
+- [ ] The Santa hat and sparkler sit on the website logo for the season only. Menus, signage and the master logo files are untouched.
+
 ## Creative refresh: "The Long Table"
 
 The design idea comes from the photography: all 25 photos were shot on one golden wooden table, so the table carries the whole site.

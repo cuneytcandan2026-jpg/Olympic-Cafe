@@ -2,7 +2,8 @@ import { BANK_HOLIDAYS, BANK_HOLIDAYS_UNTIL, BUSINESS as B, HOURS_EXCEPTIONS, RE
 import { DISH_PHOTOS, EXPLORE } from '../data/explore.mjs';
 import { dishId, findDish, MENU, priceLabel } from '../data/menu.mjs';
 import { DEFAULT_HEADING, MOMENTS, NEXT_VISIT_HEADING, ROAST_FROM, ROAST_HEADING } from '../data/moments.mjs';
-import { addressLines, cropped, diptych, esc, formatPrice, hoursRows, icon, imagePreload, jsonScript, photo, summary, torchDivider } from '../templates/layout.mjs';
+import { CRACKER_JOKES, SEASON, SEASON_ON } from '../data/season.mjs';
+import { addressLines, cropped, diptych, esc, festivePin, formatPrice, hoursRows, icon, imagePreload, jsonScript, photo, summary, torchDivider } from '../templates/layout.mjs';
 
 const HERO_SIZES = '(min-width: 1024px) 58vw, 100vw';
 
@@ -103,6 +104,47 @@ const pairing = ({ food, drink }) => {
 
 const roast = MENU.find((c) => c.id === 'sunday-roast');
 
+// Christmas and New Year on the hero photo, from src/data/season.mjs and src/js/festive.js. Each piece only shows in
+// its own season: a cracker to pull at Christmas, a countdown with fireworks at New Year. Snow or fireworks fall on the
+// canvas over the photo.
+const CRACKER_HALF = '<path d="M54 33 14 13 8 19 14 25 8 31 14 37 8 43 14 49 8 55 14 61 8 67 14 71 54 51Z" fill="#8A181A"/><path d="M24 18 31 21.5V62.5L24 66Z" fill="#F2A81D"/><path d="M66 22H122L118 28 123 34 118 40 123 46 118 52 123 58 120 62H66Q58 62 58 54V30Q58 22 66 22Z" fill="#C8312C"/><path d="M58 50H121L120 62H66Q58 62 58 54Z" fill="#000" opacity=".16"/><rect x="63" y="25.5" width="52" height="4" rx="2" fill="#fff" opacity=".28"/><rect x="72" y="22" width="6" height="40" fill="#F2A81D"/><circle cx="92" cy="33" r="3" fill="#FBF4E7"/><circle cx="106" cy="42" r="3" fill="#FBF4E7"/><circle cx="92" cy="51" r="3" fill="#FBF4E7"/><rect x="49" y="29" width="11" height="26" rx="3.5" fill="#F2A81D"/><rect x="49" y="29" width="11" height="5" rx="2.5" fill="#fff" opacity=".35"/>';
+const cdCell = (key, label) => `<span class="cd-cell"><b data-cd="${key}">${key === 'd' ? '0' : '00'}</b> <small>${label}</small></span>`;
+const festiveHero = SEASON_ON ? `
+      <canvas class="festive-sky" aria-hidden="true"></canvas>
+      <div class="festive-cracker" data-festive-only="christmas">
+        <button type="button" id="cracker" class="cracker-btn" aria-expanded="false" aria-controls="cracker-slip">
+          <svg class="cracker-art" viewBox="0 0 240 84" width="240" height="84" aria-hidden="true" focusable="false">
+            <g class="cracker-right"><g transform="matrix(-1 0 0 1 240 0)">${CRACKER_HALF}</g></g>
+            <g class="cracker-left">${CRACKER_HALF}<rect x="113" y="22" width="14" height="40" fill="#FBF4E7"/><path d="M120 34.5 122 39.5 127 40 123 43.5 124.5 48.5 120 45.8 115.5 48.5 117 43.5 113 40 118 39.5Z" fill="#F2A81D"/></g>
+            <path class="cracker-bang" d="M120 8 126 30 146 20 134 38 154 46 132 48 140 70 122 54 108 74 112 52 88 54 106 42 90 24 112 32Z" fill="#FFD66B" stroke="#FBF4E7" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="cracker-tag">Pull a cracker</span>
+        </button>
+        <div id="cracker-slip" class="cracker-slip ticket" hidden>
+          <div class="flex items-start justify-between gap-2">
+            <p class="kicker pt-2">/ CRACKER JOKE</p>
+            <button type="button" class="slip-close" data-slip-close aria-label="Close the cracker joke"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <p class="slip-q" data-slip-q></p>
+          <p class="slip-a" data-slip-a></p>
+          <button type="button" class="btn btn-primary mt-4" data-slip-again>Pull another</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-cracker-live></p>
+      </div>
+      <div class="festive-countdown ticket" data-festive-only="newyear">
+        <div data-cd-before>
+          <p class="kicker">/ COUNTDOWN TO ${SEASON.year}</p>
+          <p class="cd" role="timer" aria-atomic="true">${cdCell('d', 'days')}${cdCell('h', 'hrs')}${cdCell('m', 'mins')}${cdCell('s', 'secs')}</p>
+        </div>
+        <div data-cd-after hidden>
+          <p class="kicker">/ HELLO ${SEASON.year}</p>
+          <p class="cd-done">Happy New Year!</p>
+        </div>
+        <button type="button" class="btn btn-primary festive-launch" data-launch><span class="launch-icon" aria-hidden="true"></span><span class="launch-text" data-launch-text>Launch fireworks</span></button>
+        <p class="cd-hint">Or tap the photo to launch your own.</p>
+      </div>
+      ${jsonScript('cracker-data', CRACKER_JOKES)}` : '';
+
 const reviews = REVIEWS.length
   ? `<section class="py-12 md:py-16" aria-labelledby="reviews-heading">
     <div class="container-page">
@@ -130,14 +172,14 @@ export default {
       <div class="ticket hero-ticket hidden lg:block" role="group" aria-label="Opening hours">
         <p class="kicker mb-2">Open seven days a week</p>
         <ul class="text-sm">${hoursRows('', 'label')}</ul>
-      </div>
+      </div>${festiveHero}
     </div>
     <div class="hero-copy">
-      <p class="kicker mb-2">/ BREAKFAST &middot; BRUNCH &middot; LUNCH</p>
+      <p class="kicker mb-2">${SEASON_ON ? '<span class="festive-off">/ BREAKFAST &middot; BRUNCH &middot; LUNCH</span><span data-festive-only="christmas">/ MERRY CHRISTMAS FROM ALL OF US</span><span data-festive-only="newyear">/ HAPPY NEW YEAR FROM ALL OF US</span>' : '/ BREAKFAST &middot; BRUNCH &middot; LUNCH'}</p>
       <h1 class="mb-4 text-4xl leading-[1.05] text-brand-burgundy sm:text-5xl xl:text-6xl"><span class="block">Proper food.</span> <span class="block">A warm welcome.</span> <span class="block">All day.</span></h1>
       <p id="now-status" class="now-status js-only mb-4"></p>
       <div class="mb-4 flex flex-wrap gap-3 lg:order-1 lg:mb-0">
-        <a href="/menu.html" class="btn btn-primary flex-1 whitespace-nowrap sm:flex-none">View Menu</a>
+        <a href="/menu.html" class="btn btn-primary flex-1 whitespace-nowrap sm:flex-none">${festivePin}View Menu</a>
         <a href="${B.directionsUrl}" rel="noopener" class="btn btn-secondary flex-1 whitespace-nowrap sm:flex-none">Get Directions</a>
       </div>
       <p class="max-w-xl text-base md:text-lg lg:mb-6">${summary()}</p>

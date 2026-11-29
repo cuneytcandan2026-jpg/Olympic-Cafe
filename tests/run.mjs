@@ -12,6 +12,7 @@ import { MENU, dishCount, dishId } from '../src/data/menu.mjs';
 import { BUSINESS, GA_ID, HOURS_EXCEPTIONS } from '../src/data/business.mjs';
 import { MOMENTS } from '../src/data/moments.mjs';
 import { DISH_PHOTOS } from '../src/data/explore.mjs';
+import { CRACKER_JOKES, SEASON, SEASON_ON } from '../src/data/season.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PREVIEW = path.join(ROOT, '.preview');
@@ -29,7 +30,8 @@ function check(group, name, pass, detail = '') {
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, CONTACT_ENDPOINT: '/api/contact', SITE_NOTICE: 'Test notice', OUT_DIR: PREVIEW } });
+// The form build also has the festive season switched off, so the out-of-season build gets checked too.
+execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, CONTACT_ENDPOINT: '/api/contact', SITE_NOTICE: 'Test notice', OUT_DIR: PREVIEW, FESTIVE: 'off' } });
 execFileSync(process.execPath, ['scripts/build.mjs'], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, CONTACT_ENDPOINT: '', SITE_NOTICE: '', OUT_DIR: '' } });
 fs.cpSync(path.join(ROOT, 'assets/img'), path.join(PREVIEW, 'assets/img'), { recursive: true });
 
@@ -1108,8 +1110,10 @@ const nowState = (page) => page.evaluate(() => ({
     const sized2 = await fresh({ width, height });
     await add(sized2, set1);
     // Reduced motion leaves a very short transition on every property, including the padding that makes room for
-    // the bar, so the page isn't its final height straight away. Measured at up to 30ms here.
-    await wait(150);
+    // the bar, so the page isn't its final height straight away. Measured at up to 30ms here, but headless Chrome
+    // sometimes holds the next frame for longer, so wait for the padding itself rather than a fixed time.
+    await sized2.waitForFunction(() => parseFloat(getComputedStyle(document.body).paddingBottom) >= 64, { polling: 50, timeout: 3000 }).catch(() => {});
+    await wait(30);
     await sized2.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await wait(30);
     const fit = await sized2.evaluate(() => {
@@ -1287,6 +1291,171 @@ const nowState = (page) => page.evaluate(() => ({
     const page = await open(`${SITE}/`, { js: false, width: 390, height: 844 });
     const hidden = await page.evaluate(() => [...document.querySelectorAll('#cookie-banner, [data-cookie-settings]')].every((el) => el.offsetParent === null));
     check(group, 'without JavaScript there is no banner or settings button', hidden);
+    await page.close();
+  }
+}
+
+// ---------- Christmas and New Year ----------
+{
+  const offHtml = fs.readFileSync(path.join(PREVIEW, 'index.html'), 'utf8');
+  check('Festive', 'a build with FESTIVE=off has no festive markup or script', !/festive|data-season|ocSeason/.test(offHtml) && !fs.readdirSync(path.join(PREVIEW, 'assets/js')).some((f) => f.startsWith('festive.')));
+}
+if (SEASON_ON) {
+  // Each page gets its own clock, set before any script runs.
+  async function openAt(urlPath, iso, options = {}) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: options.width || 1440, height: options.height || 900, hasTouch: !!options.mobile, isMobile: !!options.mobile });
+    if (options.reduced) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.evaluateOnNewDocument((at) => {
+      const offset = new Date(at).getTime() - Date.now();
+      const RealDate = Date;
+      class FakeDate extends RealDate {
+        constructor(...args) { if (args.length) super(...args); else super(RealDate.now() + offset); }
+        static now() { return RealDate.now() + offset; }
+      }
+      window.Date = FakeDate;
+    }, iso);
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(SITE + urlPath, { waitUntil: 'load' });
+    page.errors = errors;
+    return page;
+  }
+  const festiveState = (page) => page.evaluate(() => {
+    const shown = (sel) => { const el = document.querySelector(sel); return !!el && getComputedStyle(el).display !== 'none'; };
+    return {
+      season: document.documentElement.dataset.season || '',
+      lights: shown('.festive-lights'),
+      bulbs: document.querySelectorAll('.bulb').length,
+      hat: shown('.festive-hat'),
+      sparks: shown('.festive-sparks'),
+      pin: shown('.festive-pin'),
+      cracker: shown('.festive-cracker'),
+      countdown: shown('.festive-countdown'),
+      kicker: document.querySelector('.hero-copy .kicker') ? document.querySelector('.hero-copy .kicker').innerText.trim() : '',
+    };
+  });
+  const DEC = '2026-12-10T12:00:00Z';
+
+  for (const [key, urlPath] of Object.entries(PAGES)) {
+    const page = await openAt(urlPath, DEC);
+    const s = await festiveState(page);
+    check('Festive', `${key}: Christmas lights, hat and holly show in December`, s.season === 'christmas' && s.lights && s.bulbs > 10 && s.hat && s.pin && !s.sparks, JSON.stringify(s));
+    check('Festive', `${key}: no script errors`, page.errors.length === 0, page.errors.join(' | '));
+    await page.close();
+  }
+  for (const [width, height] of [[320, 640], [390, 844], [1440, 900]]) {
+    const page = await openAt('/', DEC, { width, height, mobile: width < 768 });
+    const data = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      bulbsInside: [...document.querySelectorAll('.bulb')].every((b) => b.getBoundingClientRect().right <= innerWidth),
+      cracker: document.getElementById('cracker').getBoundingClientRect().toJSON(),
+    }));
+    check('Festive', `${width}px: lights and cracker fit without sideways scrolling`, !data.overflow && data.bulbsInside && data.cracker.right <= width && data.cracker.width >= 44 && data.cracker.height >= 44, JSON.stringify(data));
+    await page.close();
+  }
+  {
+    const page = await openAt('/', DEC, { width: 390, height: 844, mobile: true });
+    const s = await festiveState(page);
+    check('Festive', 'Christmas: hero has the cracker and a Christmas kicker', s.cracker && !s.countdown && s.kicker === '/ MERRY CHRISTMAS FROM ALL OF US', JSON.stringify(s));
+    await page.focus('#cracker');
+    await page.keyboard.press('Enter');
+    await wait(1600);
+    const pulled = await page.evaluate(() => ({
+      open: !document.getElementById('cracker-slip').hidden,
+      expanded: document.getElementById('cracker').getAttribute('aria-expanded'),
+      q: document.querySelector('[data-slip-q]').textContent,
+      a: document.querySelector('[data-slip-a]').textContent,
+      live: document.querySelector('[data-cracker-live]').textContent,
+    }));
+    check('Festive', 'pulling the cracker shows a joke and announces it', pulled.open && pulled.expanded === 'true' && CRACKER_JOKES.some((j) => j.q === pulled.q && j.a === pulled.a) && pulled.live.includes(pulled.a), JSON.stringify(pulled));
+    await page.click('[data-slip-again]');
+    await wait(1900);
+    const second = await page.evaluate(() => ({ q: document.querySelector('[data-slip-q]').textContent, focus: document.activeElement.hasAttribute('data-slip-again') }));
+    check('Festive', 'Pull another gives a different joke and keeps focus in the slip', second.q !== pulled.q && second.focus, JSON.stringify(second));
+    await page.keyboard.press('Escape');
+    await wait(400);
+    const closed = await page.evaluate(() => ({ hidden: document.getElementById('cracker-slip').hidden, focus: document.activeElement.id }));
+    check('Festive', 'Escape closes the joke and returns focus to the cracker', closed.hidden && closed.focus === 'cracker', JSON.stringify(closed));
+    await page.close();
+  }
+  {
+    const page = await openAt('/', '2026-12-30T10:00:00Z');
+    const s = await festiveState(page);
+    const cd = await page.evaluate(() => document.querySelector('.cd').innerText.replace(/\s+/g, ' ').trim());
+    check('Festive', 'New Year: countdown, sparkler and kicker replace the Christmas pieces', s.season === 'newyear' && s.countdown && s.sparks && !s.cracker && !s.hat && s.kicker === '/ HAPPY NEW YEAR FROM ALL OF US', JSON.stringify(s));
+    check('Festive', 'countdown shows the time left to midnight', /^1 day (14 hrs 00 mins 00|13 hrs 59 mins 5\d) secs$/.test(cd), cd);
+    await page.close();
+  }
+  {
+    const page = await openAt('/', '2027-01-01T09:00:00Z');
+    const after = await page.evaluate(() => ({ done: !document.querySelector('[data-cd-after]').hidden, text: document.querySelector('.cd-done').innerText, button: document.querySelector('[data-launch-text]').textContent }));
+    check('Festive', 'after midnight the hero says Happy New Year', after.done && after.text === 'Happy New Year!' && after.button === 'Celebrate', JSON.stringify(after));
+    await page.close();
+  }
+  {
+    const page = await openAt('/', '2026-12-26T23:59:58Z');
+    await wait(3200);
+    const s = await festiveState(page);
+    check('Festive', 'an open page moves to the New Year look at the end of Boxing Day', s.season === 'newyear' && s.countdown && !s.cracker, JSON.stringify(s));
+    await page.close();
+  }
+  {
+    const page = await openAt('/', new Date(Date.parse(SEASON.until) - 2000).toISOString());
+    const before = await festiveState(page);
+    await wait(3200);
+    const s = await festiveState(page);
+    check('Festive', 'an open page drops everything festive at 2pm on New Year\'s Day', before.season === 'newyear' && s.season === '' && !s.lights && !s.pin && !s.countdown && s.kicker.startsWith('/ BREAKFAST'), JSON.stringify(s));
+    await page.close();
+  }
+  for (const [key, urlPath] of Object.entries(PAGES)) {
+    const page = await openAt(urlPath, new Date(Date.parse(SEASON.until) + 1000).toISOString());
+    const s = await festiveState(page);
+    check('Festive', `${key}: nothing festive shows after the season ends`, !s.season && !s.lights && !s.hat && !s.pin && !s.sparks && !s.cracker && !s.countdown, JSON.stringify(s));
+    await page.close();
+  }
+  {
+    const page = await openAt('/', DEC, { reduced: true });
+    const still = await page.evaluate(() => ({
+      sky: getComputedStyle(document.querySelector('.festive-sky')).display,
+      bulb: getComputedStyle(document.querySelector('.bulb'), '::after').animationName,
+      hat: getComputedStyle(document.querySelector('.festive-hat-body')).animationName,
+      flame: getComputedStyle(document.querySelector('.logo-fire')).animationName,
+      cracker: getComputedStyle(document.querySelector('.cracker-art')).animationName,
+    }));
+    check('Festive', 'reduced motion: no snow and no looping animation', still.sky === 'none' && Object.entries(still).every(([k, v]) => k === 'sky' || v === 'none'), JSON.stringify(still));
+    await page.close();
+  }
+  {
+    const page = await openAt('/?festive=newyear', DEC);
+    const first = (await festiveState(page)).season;
+    await page.goto(`${SITE}/menu.html`, { waitUntil: 'load' });
+    const second = (await festiveState(page)).season;
+    await page.goto(`${SITE}/?festive=off`, { waitUntil: 'load' });
+    const off = await festiveState(page);
+    check('Festive', '?festive= previews a look for the rest of the visit, and off turns it off', first === 'newyear' && second === 'newyear' && !off.season && !off.lights, `${first} ${second} ${JSON.stringify(off)}`);
+    await page.close();
+  }
+  {
+    const page = await openAt('/', DEC);
+    await page.addScriptTag({ content: axeSource });
+    await page.click('#cracker');
+    await wait(1600);
+    const result = await page.evaluate(async () => {
+      const r = await window.axe.run(document.querySelector('.hero'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } });
+      return r.violations.map((v) => `${v.id}: ${v.nodes.length}`);
+    });
+    check('Festive', 'axe: no WCAG violations in the hero with the joke open', result.length === 0, result.join(', '));
+    await page.close();
+  }
+  {
+    const page = await openAt('/', '2026-12-30T10:00:00Z');
+    await page.addScriptTag({ content: axeSource });
+    const result = await page.evaluate(async () => {
+      const r = await window.axe.run(document.querySelector('.hero'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] } });
+      return r.violations.map((v) => `${v.id}: ${v.nodes.length}`);
+    });
+    check('Festive', 'axe: no WCAG violations in the New Year hero', result.length === 0, result.join(', '));
     await page.close();
   }
 }

@@ -1,6 +1,7 @@
 import { BUSINESS as B, NOTICE, GA_ID, GSC_VERIFICATION, HOURS_EXCEPTIONS } from '../data/business.mjs';
 import { cropOf } from '../data/crops.mjs';
 import { MENU } from '../data/menu.mjs';
+import { SEASON, SEASON_ON } from '../data/season.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -15,8 +16,25 @@ const NAV = [
 
 const LAARA_URL = 'https://laaradigital.co.uk/';
 
+// Christmas and New Year extras (src/data/season.mjs). Built only while the season runs, and shown only once the head
+// script has set html[data-season], so they also vanish on time from pages built earlier.
+// The Santa hat sits on the O of the logo, in the logo's own units. The sparks turn the torch into a sparkler at New Year.
+const SANTA_HAT = `<g class="festive-hat" transform="translate(342 112) rotate(-5) scale(1.15)"><g class="festive-hat-body"><path d="M-205 8C-190-120-120-250 10-300C110-338 215-320 300-250C330-224 352-190 360-150C330-170 290-190 250-190C200-186 170-150 170-100C172-60 185-20 205 8Z" fill="#C8312C"/><path d="M-205 8C-190-120-120-250 10-300C-60-230-110-120-120 8Z" fill="#A82523"/><path d="M60-296C150-318 240-292 300-250C250-262 190-268 130-250Z" fill="#E0503F"/><circle class="festive-hat-bobble" cx="360" cy="-142" r="70" fill="#FBF4E7"/></g><rect x="-240" y="-40" width="480" height="110" rx="55" fill="#FBF4E7"/><path d="M-200 50C-80 74 80 72 205 46C190 66 160 70 120 70L-185 70C-200 66-206 60-200 50Z" fill="#E6D2B3"/></g>`;
+const SPARKS = [[-210, -230], [-80, -330], [60, -360], [200, -280], [270, -120], [-280, -80], [140, -400], [-160, -390], [320, -260], [-330, -220], [10, -420], [240, 20]]
+  .map(([x, y], i) => `<circle class="festive-spark" cx="2040" cy="190" r="${i % 3 ? 40 : 54}" style="--sx:${x}px;--sy:${y}px;--sd:${(i * 0.09).toFixed(2)}s" />`).join('');
+const festiveLogo = SEASON_ON ? `${SANTA_HAT}<g class="festive-sparks">${SPARKS}</g>` : '';
+// A pin on the corner of the View Menu tickets: holly at Christmas, a gold star at New Year. Drawn in site.css.
+export const festivePin = SEASON_ON ? '<span class="festive-pin" aria-hidden="true"></span>' : '';
+
+// Sets html[data-season] before the first paint, from the visitor's clock, so nothing festive flashes in or out.
+// ?festive=christmas, ?festive=newyear or ?festive=off previews a look for the rest of the visit in that tab.
+function seasonHead() {
+  const at = (iso) => Date.parse(iso);
+  return `<script>(function(d){var c=window.ocSeason={ny:${at(SEASON.newYearFrom)},mid:${at(SEASON.midnight)},end:${at(SEASON.until)},year:${SEASON.year},preview:''};try{var q=new URLSearchParams(location.search).get('festive');if(q)sessionStorage.setItem('oc-festive',q);else q=sessionStorage.getItem('oc-festive');if(q==='christmas'||q==='newyear'||q==='off')c.preview=q;}catch(e){}var n=Date.now(),s=c.preview?(c.preview==='off'?'':c.preview):n<c.ny?'christmas':n<c.end?'newyear':'';if(s)d.setAttribute('data-season',s);})(document.documentElement);</script>`;
+}
+
 // The torch stands in for the i of Olympic. Decorative here: the surrounding link or footer text carries the name.
-const logo = (cls = '') => `<svg class="logo ${cls}" aria-hidden="true" focusable="false" viewBox="0 0 4312 1000" width="215" height="50"><use href="/assets/img/logo.svg#letters" class="logo-letters" /><use href="/assets/img/logo.svg#handle" class="logo-handle" /><use href="/assets/img/logo.svg#shade" class="logo-shade" /><g class="logo-fire"><use href="/assets/img/logo.svg#flame" class="logo-flame" /><use href="/assets/img/logo.svg#line" class="logo-line" /></g></svg>`;
+const logo = (cls = '') => `<svg class="logo ${cls}" aria-hidden="true" focusable="false" viewBox="0 0 4312 1000" width="215" height="50"><use href="/assets/img/logo.svg#letters" class="logo-letters" /><use href="/assets/img/logo.svg#handle" class="logo-handle" /><use href="/assets/img/logo.svg#shade" class="logo-shade" /><g class="logo-fire"><use href="/assets/img/logo.svg#flame" class="logo-flame" /><use href="/assets/img/logo.svg#line" class="logo-line" /></g>${festiveLogo}</svg>`;
 
 export const ICONS = {
   menu: '<path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3M17 21v-8h-3V7a4 4 0 0 1 4-4h0v18"/>',
@@ -100,7 +118,7 @@ function header(current) {
       </nav>
       <div class="flex items-center gap-5">
         <a href="${B.phoneHref}" class="header-phone hidden min-h-11 items-center gap-2 whitespace-nowrap font-semibold md:inline-flex">${icon('phone', 18)}${B.phoneDisplay}</a>
-        <a href="/menu.html" class="btn btn-on-dark hidden whitespace-nowrap nav:inline-flex">View Menu</a>
+        <a href="/menu.html" class="btn btn-on-dark hidden whitespace-nowrap nav:inline-flex">${festivePin}View Menu</a>
         <button id="menu-toggle" type="button" class="menu-toggle js-only -mr-2 inline-flex h-12 w-12 items-center justify-center rounded-xl nav:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path data-icon-open d="M3 8h18M3 16h12"/><path data-icon-close d="M6 6l12 12M18 6L6 18" hidden/></svg>
         </button>
@@ -110,10 +128,10 @@ function header(current) {
   <nav id="mobile-nav" class="mobile-nav hidden flex-col nav:!hidden" aria-label="Mobile">
       ${mobile}
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
-        <a href="/menu.html" class="btn btn-on-dark w-full">View Menu</a>
+        <a href="/menu.html" class="btn btn-on-dark w-full">${festivePin}View Menu</a>
         <a href="${B.phoneHref}" class="btn btn-outline-on-dark w-full">Call ${B.phoneDisplay}</a>
       </div>
-  </nav>
+  </nav>${SEASON_ON ? '\n  <div class="festive-lights" aria-hidden="true"></div>' : ''}
 </header>`;
 }
 
@@ -190,7 +208,7 @@ const CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000;
 export function page({ key, path, title, description, ogTitle, ogDescription, ogImage, body, scripts = [], preloads = '', extraHead = '', noindex = false }, assets) {
   const url = `${B.baseUrl}${path}`;
   const image = `${B.baseUrl}/assets/img/og/${ogImage}.jpg`;
-  const scriptTags = ['site', ...scripts].map((s) => `<script src="/assets/js/${assets.js[s]}" defer></script>`).join('\n');
+  const scriptTags = ['site', ...(SEASON_ON ? ['festive'] : []), ...scripts].map((s) => `<script src="/assets/js/${assets.js[s]}" defer></script>`).join('\n');
   return `<!DOCTYPE html>
 <!-- Generated by scripts/build.mjs. Edit the files in src/ and run npm run build. -->
 <html lang="en-GB">
@@ -221,6 +239,7 @@ ${noindex ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" 
 <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
 <script>document.documentElement.classList.add('js');${key === 'home' ? "if(location.pathname==='/index.html')location.replace('/'+location.search+location.hash);" : ''}</script>
+${SEASON_ON ? seasonHead() : ''}
 ${noindex ? '' : `<script type="application/ld+json">${JSON.stringify(schema())}</script>`}
 <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin />

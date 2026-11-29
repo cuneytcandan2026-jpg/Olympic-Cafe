@@ -10,6 +10,7 @@ import sharp from 'sharp';
 import { page } from '../src/templates/layout.mjs';
 import { BUSINESS } from '../src/data/business.mjs';
 import { CROPS } from '../src/data/crops.mjs';
+import { SEASON_ON } from '../src/data/season.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.env.OUT_DIR || ROOT);
@@ -45,7 +46,12 @@ function buildCss() {
 
 async function buildJs() {
   const js = {};
-  for (const name of ['site', 'home', 'menu', 'order', 'gallery', 'contact']) {
+  // The festive script is only built in season. Out of season, any copy left from an earlier build is removed.
+  if (!SEASON_ON) {
+    const folder = path.join(OUT, 'assets/js');
+    if (fs.existsSync(folder)) fs.readdirSync(folder).filter((f) => /^festive\.[0-9a-f]{10}\.js$/.test(f)).forEach((f) => fs.unlinkSync(path.join(folder, f)));
+  }
+  for (const name of ['site', 'home', 'menu', 'order', 'gallery', 'contact', ...(SEASON_ON ? ['festive'] : [])]) {
     const source = fs.readFileSync(path.join(ROOT, `src/js/${name}.js`), 'utf8');
     const { code } = await esbuild.transform(source, { minify: true, target: 'es2019' });
     js[name] = writeHashed('assets/js', name, 'js', code);
