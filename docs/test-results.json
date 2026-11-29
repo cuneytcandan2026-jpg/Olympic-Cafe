@@ -1,6 +1,6 @@
 {
- "date": "2026-11-29T12:46:14.848Z",
- "total": 679,
+ "date": "2026-11-29T13:04:30.873Z",
+ "total": 681,
  "failed": 0,
  "results": [
   {
@@ -1648,6 +1648,18 @@
    "detail": "{\"header\":76,\"bar\":76}"
   },
   {
+   "group": "Header",
+   "name": "844x390: the menu opens right under the header",
+   "pass": true,
+   "detail": "{\"top\":64,\"header\":64}"
+  },
+  {
+   "group": "Header",
+   "name": "667x375: the menu opens right under the header",
+   "pass": true,
+   "detail": "{\"top\":64,\"header\":64}"
+  },
+  {
    "group": "Layout",
    "name": "320x640 home: no horizontal overflow",
    "pass": true,
@@ -2299,13 +2311,13 @@
    "group": "Layout",
    "name": "landscape: header and menu bar scroll away",
    "pass": true,
-   "detail": "static,static"
+   "detail": "relative,static"
   },
   {
    "group": "Layout",
    "name": "200% zoom (1440x900): header scrolls away",
    "pass": true,
-   "detail": "static"
+   "detail": "relative"
   },
   {
    "group": "Layout",
@@ -3973,13 +3985,13 @@
    "group": "Festive",
    "name": "pulling the cracker shows a joke and announces it",
    "pass": true,
-   "detail": "{\"open\":true,\"expanded\":\"true\",\"q\":\"Why was the Christmas tree bad at knitting?\",\"a\":\"It kept dropping its needles.\",\"live\":\"Why was the Christmas tree bad at knitting? It kept dropping its needles.\"}"
+   "detail": "{\"open\":true,\"expanded\":\"true\",\"q\":\"Which side of a turkey has the most feathers?\",\"a\":\"The outside.\",\"live\":\"Which side of a turkey has the most feathers? The outside.\"}"
   },
   {
    "group": "Festive",
    "name": "Pull another gives a different joke and keeps focus in the slip",
    "pass": true,
-   "detail": "{\"q\":\"Which side of a turkey has the most feathers?\",\"focus\":true}"
+   "detail": "{\"q\":\"What do elves learn at school?\",\"focus\":true}"
   },
   {
    "group": "Festive",
