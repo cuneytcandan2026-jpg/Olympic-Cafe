@@ -163,7 +163,7 @@ check('Links', 'directions link targets the cafe by name and address', read('ind
   check('Links', 'every logo part exists in logo.svg', logoIds.length > 0 && logoIds.every((id) => svg.includes(`id="${id}"`)), logoIds.join());
   for (const key of [...Object.keys(PAGES), '404']) {
     const html = read(key === '404' ? '404.html' : fileOf(key));
-    check('Links', `${key}: footer credits Laara Digital with a link`, /Website designed by <a href="https:\/\/laaradigital\.co\.uk\/"[^>]*>Laara Digital<\/a>/.test(html));
+    check('Links', `${key}: footer credits Laara Digital with a link`, /Website designed by <a href="https:\/\/laaradigital\.co\.uk\/\?utm_source=olympiccafe\.co\.uk&amp;utm_medium=referral&amp;utm_campaign=footer_credit"[^>]*>Laara Digital<\/a>/.test(html));
   }
   const missing = await fetch(`${SITE}/no-such-page`);
   check('Links', 'unknown URLs return a real 404', missing.status === 404);
