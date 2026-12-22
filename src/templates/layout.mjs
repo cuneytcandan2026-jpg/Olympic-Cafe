@@ -14,7 +14,8 @@ const NAV = [
   { href: '/contact.html', label: 'Contact', key: 'contact', note: 'Find us' },
 ];
 
-const LAARA_URL = 'https://laaradigital.co.uk/';
+// LAARA's standard footer credit link. &amp; because it is written into plain HTML.
+const LAARA_URL = 'https://laaradigital.co.uk/?utm_source=olympiccafe.co.uk&amp;utm_medium=referral&amp;utm_campaign=footer_credit';
 
 // Christmas and New Year extras (src/data/season.mjs). Built only while the season runs, and shown only once the head
 // script has set html[data-season], so they also vanish on time from pages built earlier.

@@ -1,5 +1,5 @@
 {
- "date": "2026-11-29T13:04:30.873Z",
+ "date": "2026-12-22T22:42:16.502Z",
  "total": 681,
  "failed": 0,
  "results": [
@@ -913,7 +913,7 @@
    "group": "Creative",
    "name": "today's opening hours are marked in UK time",
    "pass": true,
-   "detail": "Sunday"
+   "detail": "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday"
   },
   {
    "group": "Creative",
@@ -2777,7 +2777,7 @@
   },
   {
    "group": "Images",
-   "name": "home: no missing images (22)",
+   "name": "home: no missing images (25)",
    "pass": true,
    "detail": ""
   },
@@ -2785,7 +2785,7 @@
    "group": "Images",
    "name": "home: all have dimensions and alt text",
    "pass": true,
-   "detail": "{\"total\":22,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0}"
+   "detail": "{\"total\":25,\"broken\":[],\"noDims\":0,\"noAlt\":0,\"cls\":0}"
   },
   {
    "group": "Images",
@@ -3991,7 +3991,7 @@
    "group": "Festive",
    "name": "Pull another gives a different joke and keeps focus in the slip",
    "pass": true,
-   "detail": "{\"q\":\"What do elves learn at school?\",\"focus\":true}"
+   "detail": "{\"q\":\"What do eggs say when the Christmas party starts?\",\"focus\":true}"
   },
   {
    "group": "Festive",
