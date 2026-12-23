@@ -4,8 +4,9 @@
 - Check `brand_assets/` before writing any frontend code. Use whatever is there — logos, colors, images. No placeholders where real assets exist.
 
 ## GitHub & Deployment
-- **NEVER push to GitHub unless the user explicitly asks.** Commit changes locally but do not push.
-- When the user says to push, run `git push origin master` from the repo root (`c:\Users\cuney\OneDrive\Desktop\Claude\Olympic Cafe`).
+- **Never commit or push to `master`.** It is the live site: GitHub Pages publishes every push to `master`, and GitHub only accepts merged pull requests there.
+- Work in the HQ clone (`C:\dev\laara-hq\clients\olympic-cafe`) on a `laara/<short-task-name>` branch, and open a pull request as HQ's site-change skill describes (HQ `CLAUDE.md`, rule 1).
+- Only LAARA's Head of Ops merges, and only after QA has passed the change and Cuneyt has said to put it live.
 
 ## Dev Server
 - Serve at `http://localhost:3000` via `node serve.mjs` (background). Never screenshot `file:///`.
